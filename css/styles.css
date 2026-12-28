@@ -2195,7 +2195,7 @@ html[lang='bn'] .why-card h3 {
   flex: 0 0 56px;
   border: 2px solid #25d366;
   border-radius: 50%;
-  background: #14111c;
+  background: radial-gradient(circle at 50% 35%, #3b3442 0%, #1b1722 62%, #111 100%);
   box-shadow: 0 0 16px rgba(37, 211, 102, 0.32);
 }
 .floating-contact-avatar img {

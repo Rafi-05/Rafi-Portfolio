@@ -157,6 +157,8 @@ window.TRANSLATIONS = {
     'form.submit': 'Send Message',
     'form.note': 'Email delivery can be delayed. For a faster reply, use WhatsApp.',
     'form.whatsapp': 'Message me on WhatsApp',
+    'contact.floating.title': 'Contact Me',
+    'contact.floating.caption': 'Let’s talk on WhatsApp',
 
     'footer.rights.prefix': '© 2026 Engineer ',
     'footer.rights.suffix': '. All rights reserved. Engineered with 3D motion & precision code.',
@@ -317,6 +319,8 @@ window.TRANSLATIONS = {
     'form.submit': 'মেসেজ পাঠান',
     'form.note': 'ইমেইল পৌঁছাতে দেরি হতে পারে। দ্রুত উত্তর পেতে WhatsApp ব্যবহার করুন।',
     'form.whatsapp': 'WhatsApp-এ মেসেজ দিন',
+    'contact.floating.title': 'যোগাযোগ করুন',
+    'contact.floating.caption': 'WhatsApp-এ কথা বলুন',
 
     'footer.rights.prefix': '© ২০২৬ ইঞ্জিনিয়ার ',
     'footer.rights.suffix': '. সর্বস্বত্ব সংরক্ষিত। 3D মোশন ও নিখুঁত কোডে তৈরি।',

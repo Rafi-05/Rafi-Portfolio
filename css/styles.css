@@ -2153,6 +2153,100 @@ html[lang='bn'] .why-card h3 {
   text-decoration: underline;
 }
 
+.floating-contact {
+  position: fixed;
+  right: clamp(14px, 3vw, 32px);
+  bottom: clamp(18px, 4vh, 32px);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 17px 8px 8px;
+  border: 1px solid rgba(37, 211, 102, 0.48);
+  border-radius: 999px;
+  background: rgba(12, 10, 18, 0.92);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), 0 0 24px rgba(37, 211, 102, 0.16);
+  color: var(--text);
+  text-decoration: none;
+  backdrop-filter: blur(14px);
+  isolation: isolate;
+  animation: floatingContactBob 3.2s ease-in-out infinite;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.floating-contact::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  border: 1px solid rgba(37, 211, 102, 0.42);
+  border-radius: inherit;
+  content: "";
+  animation: floatingContactPulse 2.6s ease-out infinite;
+}
+.floating-contact:hover,
+.floating-contact:focus-visible {
+  border-color: #25d366;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.5), 0 0 30px rgba(37, 211, 102, 0.3);
+}
+.floating-contact-avatar {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border: 2px solid #25d366;
+  border-radius: 50%;
+  background: #14111c;
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.32);
+}
+.floating-contact-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.floating-contact-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #100d16;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+.floating-contact-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.floating-contact-copy {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+.floating-contact-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.floating-contact-caption {
+  color: var(--text-dim);
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+@keyframes floatingContactBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes floatingContactPulse {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
 .site-footer {
   padding: 28px 0 42px;
   border-top: 1px solid rgba(
@@ -2423,6 +2517,20 @@ html[lang='bn'] .modal-title {
 }
 
 @media (max-width: 600px) {
+  .floating-contact {
+    right: 12px;
+    bottom: 14px;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+  }
+  .floating-contact-avatar {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .floating-contact-caption {
+    font-size: 0.62rem;
+  }
   .nav-cv-btn {
     width: 38px;
     padding: 0;

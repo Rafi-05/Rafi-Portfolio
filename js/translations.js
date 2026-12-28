@@ -155,7 +155,8 @@ window.TRANSLATIONS = {
     'form.message': 'Message',
     'form.messagePh': 'Tell me a little about your project or idea...',
     'form.submit': 'Send Message',
-    'form.note': 'Messages are sent directly to my email. First-time use requires email confirmation.',
+    'form.note': 'Email delivery can be delayed. For a faster reply, use WhatsApp.',
+    'form.whatsapp': 'Message me on WhatsApp',
 
     'footer.rights.prefix': '© 2026 Engineer ',
     'footer.rights.suffix': '. All rights reserved. Engineered with 3D motion & precision code.',
@@ -314,7 +315,8 @@ window.TRANSLATIONS = {
     'form.message': 'বার্তা',
     'form.messagePh': 'আপনার প্রজেক্ট বা আইডিয়া সম্পর্কে সংক্ষেপে লিখুন...',
     'form.submit': 'মেসেজ পাঠান',
-    'form.note': 'বার্তা সরাসরি আমার ইমেইলে জমা হবে। প্রথমবার চালু করতে ইমেইল নিশ্চিত করতে হবে।',
+    'form.note': 'ইমেইল পৌঁছাতে দেরি হতে পারে। দ্রুত উত্তর পেতে WhatsApp ব্যবহার করুন।',
+    'form.whatsapp': 'WhatsApp-এ মেসেজ দিন',
 
     'footer.rights.prefix': '© ২০২৬ ইঞ্জিনিয়ার ',
     'footer.rights.suffix': '. সর্বস্বত্ব সংরক্ষিত। 3D মোশন ও নিখুঁত কোডে তৈরি।',

@@ -2139,6 +2139,19 @@ html[lang='bn'] .why-card h3 {
   color: var(--text-dim);
   text-align: center;
 }
+.form-note-link {
+  display: block;
+  margin-top: -8px;
+  color: var(--magenta);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.form-note-link:hover,
+.form-note-link:focus-visible {
+  text-decoration: underline;
+}
 
 .site-footer {
   padding: 28px 0 42px;

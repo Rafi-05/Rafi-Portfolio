@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rofiqul Islam Rafi — 3D Portfolio | Developer, Educator &amp; Entrepreneur</title>
+  <meta name="description" content="Official 3D portfolio of Rofiqul Islam Rafi — CST student, developer, Founder &amp; CEO of Dream Five, Founder &amp; Teacher at Dream Five Academy, YouTube creator (Rafi's Tutorial), Amazon KDP publisher &amp; Digital Marketer from Feni, Bangladesh." />
+  <meta name="theme-color" content="#07060b" />
+
+  <!-- Browser tab and Apple touch icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=4" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon-512.png?v=4" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4" />
+
+  <!-- Google Fonts: Big Shoulders Display (Vidfolio-style condensed display), Inter, Hind Siliguri (Bengali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Live 3D WebGL Background (Three.js + graceful 2D fallback) -->
+  <canvas id="bg3d" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="Rofiqul Islam Rafi Home">
+        <span>RAFI</span><span class="brand-dot"></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active" data-i18n="nav.home">Home</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-drop-btn"><span data-i18n="nav.profile">Profile</span><span class="nav-chevron"></span></button>
+          <div class="nav-dropdown-menu">
+            <a href="#about" data-i18n="nav.about">About</a>
+            <a href="#education" data-i18n="nav.education">Education</a>
+            <a href="#journey" data-i18n="nav.journey">My Journey</a>
+            <a href="#skills" data-i18n="nav.skills">Skills &amp; Tools</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-drop-btn"><span data-i18n="nav.ventures">Ventures</span><span class="nav-chevron"></span></button>
+          <div class="nav-dropdown-menu">
+            <a href="#services" data-i18n="nav.services">Services</a>
+            <a href="#work" data-i18n="nav.work">Work</a>
+            <a href="#dream-five-men" data-i18n="nav.dreamFiveMen">Dream Five Men</a>
+            <a href="#dream-five-women" data-i18n="nav.dreamFiveWomen">Dream Five Women</a>
+            <a href="#dream-five-academy" data-i18n="nav.dreamFiveAcademy">Dream Five Academy</a>
+            <a href="#rafi-ict" data-i18n="nav.rafiIct">Rafi ICT</a>
+          </div>
+        </li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="assets/Rofiqul-Islam-Rafi-CV.html" download class="nav-cv-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 21h14"/>
+          </svg>
+          <span data-i18n="nav.downloadCv">Download My CV</span>
+        </a>
+        <div class="status-pill" id="statusPill">
+          <span class="pulse-dot"></span>
+          <span id="statusText" data-i18n="nav.available">Available</span>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#home" data-i18n="nav.home">Home</a>
+    <div class="mobile-nav-group">
+      <button type="button" class="mobile-nav-parent" aria-expanded="false"><span data-i18n="nav.profile">Profile</span><span class="mobile-nav-plus"></span></button>
+      <div class="mobile-nav-submenu">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#journey" data-i18n="nav.journey">My Journey</a>
+      </div>
+    </div>
+    <div class="mobile-nav-group">
+      <button type="button" class="mobile-nav-parent" aria-expanded="false"><span data-i18n="nav.ventures">Ventures</span><span class="mobile-nav-plus"></span></button>
+      <div class="mobile-nav-submenu">
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#dream-five-men" data-i18n="nav.dreamFiveMen">Dream Five Men</a>
+        <a href="#dream-five-women" data-i18n="nav.dreamFiveWomen">Dream Five Women</a>
+        <a href="#dream-five-academy" data-i18n="nav.dreamFiveAcademy">Dream Five Academy</a>
+        <a href="#work" data-i18n="nav.rafiIct">Rafi ICT</a>
+      </div>
+    </div>
+    <a href="#achievements" data-i18n="nav.achievements">Achievements</a>
+    <a href="#process" data-i18n="nav.process">Process</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-photo-layer">
+        <div class="hero-photo-wrap" id="heroPhotoParallax">
+          <canvas id="heroFrameCanvas" width="1280" height="720" aria-label="Rofiqul Islam Rafi video portrait"></canvas>
+        </div>
+        <div class="hero-photo-scrim"></div>
+      </div>
+
+      <div class="hero-watermark" aria-hidden="true">ROFIQUL RAFI</div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal in-view">
+            <span class="eyebrow-spark"></span>
+            <span data-i18n="hero.eyebrow">Developer · Educator · Entrepreneur</span>
+          </div>
+
+          <h1 class="hero-title reveal in-view reveal-delay-1">
+            <span class="line" data-i18n="hero.title.line1">Digital experiences</span>
+            <span class="line accent-text" data-i18n="hero.title.line2">that stand out.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal in-view reveal-delay-2" data-i18n="hero.subtitle">
+            I build modern websites, grow digital brands, teach students, and turn bold ideas into real impact — from Feni, Bangladesh.
+          </p>
+
+          <div class="hero-actions reveal in-view reveal-delay-2">
+            <a href="#contact" class="btn btn-primary magnetic">
+              <span data-i18n="hero.cta.primary">Let’s Talk</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#work" class="btn btn-secondary magnetic">
+              <span data-i18n="hero.cta.secondary">View Work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-mini-metrics reveal in-view reveal-delay-3">
+            <div class="mini-metric">
+              <strong id="heroFounded">2019</strong>
+              <span data-i18n="hero.badge1.label">Academy Founded</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="mini-metric">
+              <strong id="heroVentures">4+</strong>
+              <span data-i18n="hero.stat.ventures">Ventures</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="mini-metric">
+              <strong id="heroSkills">7+</strong>
+              <span data-i18n="hero.stat.skills">Tech Skills</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-side reveal in-view reveal-delay-3" aria-hidden="true">
+          <div class="hero-float-card card-top tilt-card">
+            <span class="float-label" data-i18n="hero.badge1.label">Academy Founded</span>
+            <span class="float-value gold" data-i18n="hero.badge1.value">EST. 2019</span>
+          </div>
+          <div class="hero-float-card card-mid tilt-card">
+            <span class="float-label" data-i18n="hero.badge2.label">Core Focus</span>
+            <span class="float-value" data-i18n="hero.badge2.value">Tech &amp; Growth</span>
+          </div>
+          <div class="hero-float-card card-bottom tilt-card">
+            <div class="float-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div>
+              <span class="float-value" style="font-size:1.25rem;" data-i18n="hero.card.role">CST &amp; Business Builder</span>
+              <span class="float-label" style="margin:2px 0 0;" data-i18n="hero.card.loc">Feni, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span data-i18n="hero.scroll">Scroll to explore</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee-section" aria-label="Ventures and technologies">
+      <div class="marquee-label" data-i18n="marquee.tag">Ventures, Channels &amp; Stack</div>
+      <div class="marquee-track-wrap">
+        <div class="marquee-track">
+          <span class="marquee-item"><i class="marquee-star"></i>Dream Five</span>
+          <span class="marquee-item gold-accent"><i class="marquee-star"></i>Dream Five Academy</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Rafi ICT</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Amazon KDP</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Flutter &amp; Firebase</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Python &amp; C</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Facebook SEO</span>
+          <span class="marquee-item"><i class="marquee-star"></i>AppSheet &amp; Digital Workflows</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item"><i class="marquee-star"></i>Dream Five</span>
+          <span class="marquee-item gold-accent"><i class="marquee-star"></i>Dream Five Academy</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Rafi ICT</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Amazon KDP</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Flutter &amp; Firebase</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Python &amp; C</span>
+          <span class="marquee-item"><i class="marquee-star"></i>Facebook SEO</span>
+          <span class="marquee-item"><i class="marquee-star"></i>AppSheet &amp; Digital Workflows</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="portrait-card tilt-card reveal">
+          <div class="portrait-frame">
+            <img src="Rafi Court Tie pic.png" alt="Rofiqul Islam Rafi formal portrait" />
+            <div class="portrait-overlay">
+              <div>
+                <strong data-i18n="about.name">Rofiqul Islam Rafi</strong>
+                <span data-i18n="about.roles">Founder · Developer · Teacher</span>
+              </div>
+              <span class="portrait-loc" id="aboutLocation">Feni, BD</span>
+            </div>
+          </div>
+          <p class="portrait-caption" data-i18n="about.caption">
+            Turning code, creativity &amp; education into lasting value.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="section-tag" data-i18n="about.tag">About Me</div>
+          <h2 class="about-headline" data-i18n-html="about.headline">
+            Hi, I am <span class="accent-text">Rafi</span> — building digital products, brands, and futures with purpose.
+          </h2>
+          <p class="about-body" data-i18n="about.body">
+            I am Rofiqul Islam Rafi, a Computer Science &amp; Technology (CST) Diploma student at Feni Government Polytechnic Institute and Bachelor of Social Science (Honours) in Social Work student at Feni Government College. Alongside my studies, I lead Dream Five (clothing &amp; fashion), teach and mentor at Dream Five Academy (founded 2019), run Rafi ICT on YouTube, publish books on Amazon KDP, and help brands grow through digital marketing &amp; Facebook SEO.
+          </p>
+
+          <div class="edu-grid">
+            <div class="edu-card">
+              <div class="edu-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h4 data-i18n="about.edu1.title">Diploma in Engineering (CST)</h4>
+              <p data-i18n="about.edu1.sub">Feni Govt. Polytechnic Institute · Session 2023–24</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <h4 data-i18n="about.edu2.title">Bachelor of Social Science (Honours) — Social Work</h4>
+              <p data-i18n="about.edu2.sub">Feni Govt. College (National University)</p>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <strong class="metric-num"><span class="counter" data-target="2019">0</span></strong>
+              <span data-i18n="about.metric1.label">Dream Five Academy Since</span>
+            </div>
+            <div class="metric-box">
+              <strong class="metric-num"><span class="counter" data-target="4">0</span><span class="accent">+</span></strong>
+              <span data-i18n="about.metric2.label">Active Ventures &amp; Roles</span>
+            </div>
+            <div class="metric-box">
+              <strong class="metric-num"><span class="counter" data-target="7">0</span><span class="accent">+</span></strong>
+              <span data-i18n="about.metric3.label">Languages &amp; Platforms</span>
+            </div>
+            <div class="metric-box">
+              <strong class="metric-num"><span class="counter" data-target="5">0</span></strong>
+              <span data-i18n="about.metric4.label">Digital Services Offered</span>
+            </div>
+          </div>
+
+          <div class="skills-label" data-i18n="about.skills.title">Core Skills &amp; Tools</div>
+          <div class="skills-wrap" id="skills">
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">Flutter</span>
+            <span class="skill-pill">Firebase</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">Canva</span>
+            <span class="skill-pill">AppSheet</span>
+            <span class="skill-pill">Web Hosting</span>
+            <span class="skill-pill">Facebook SEO</span>
+          </div>
+
+          <div class="languages-line"><strong>Languages:</strong> বাংলা · Urdu · Hindi · English</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section compact-section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Education</div>
+          <h2 class="section-title">Learning with direction</h2>
+          <p class="section-subtitle">Two academic paths—technology and social work—shape my practical and people-focused approach.</p>
+        </div>
+        <div class="education-layout">
+          <article class="education-feature reveal">
+            <span class="education-year">2023–24</span>
+            <h3>Diploma in Engineering</h3>
+            <p class="education-program">Computer Science &amp; Technology</p>
+            <p>Feni Government Polytechnic Institute · Feni, Bangladesh</p>
+          </article>
+          <article class="education-feature reveal reveal-delay-1">
+            <span class="education-year">2024–25</span>
+            <h3>Bachelor of Social Science (Honours)</h3>
+            <p class="education-program">Social Work</p>
+            <p>Feni Government College · National University</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag" data-i18n="services.tag">Services</div>
+          <h2 class="section-title" data-i18n="services.title">What I’m best at</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            From clean web interfaces and mobile apps to education, fashion branding, and Facebook growth campaigns — every project is built for real results.
+          </p>
+        </div>
+
+        <div class="services-list">
+          <article class="service-row reveal">
+            <div class="service-index">{01}</div>
+            <div class="service-body">
+              <h3 data-i18n="services.s1.title">Web &amp; App Development</h3>
+              <p data-i18n="services.s1.desc">Responsive dark-theme portfolios, landing pages, and cross-platform app prototypes using HTML, CSS, JavaScript, Flutter, and Firebase — delivered with clean deployment and setup.</p>
+            </div>
+            <div class="service-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </article>
+
+          <article class="service-row reveal">
+            <div class="service-index">{02}</div>
+            <div class="service-body">
+              <h3 data-i18n="services.s2.title">Digital Marketing &amp; Facebook SEO</h3>
+              <p data-i18n="services.s2.desc">Strategic page optimization, audience targeting, and high-converting Facebook ad campaigns designed to grow reach, trust, and sales for online businesses.</p>
+            </div>
+            <div class="service-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </article>
+
+          <article class="service-row reveal">
+            <div class="service-index">{03}</div>
+            <div class="service-body">
+              <h3 data-i18n="services.s3.title">Teaching &amp; Educational Content</h3>
+              <p data-i18n="services.s3.desc">Beginner-friendly academic coaching at Dream Five Academy (since 2019) and step-by-step tech &amp; study tutorials on Rafi ICT (YouTube).</p>
+            </div>
+            <div class="service-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </article>
+
+          <article class="service-row reveal">
+            <div class="service-index">{04}</div>
+            <div class="service-body">
+              <h3 data-i18n="services.s4.title">Amazon KDP Publishing &amp; Design</h3>
+              <p data-i18n="services.s4.desc">End-to-end self-publishing support including niche research, clean interior formatting, Canva cover design, and listing optimization for global readers.</p>
+            </div>
+            <div class="service-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </article>
+
+          <article class="service-row reveal">
+            <div class="service-index">{05}</div>
+            <div class="service-body">
+              <h3 data-i18n="services.s5.title">E-Commerce &amp; Brand Strategy</h3>
+              <p data-i18n="services.s5.desc">Hands-on online clothing brand management learned by scaling Dream Five — from product presentation and AppSheet workflows to customer trust building.</p>
+            </div>
+            <div class="service-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO SHOWCASE ================= -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-tag" data-i18n="work.tag">Portfolio</div>
+          <h2 class="section-title" data-i18n="work.title">Showcase</h2>
+          <p class="section-subtitle" data-i18n="work.subtitle">
+            A curated look at the brands, platforms, creative experiments, and growth projects I actively build and manage.
+          </p>
+        </div>
+
+        <!-- HORIZONTAL 16:9 FEATURED VENTURES -->
+        <div class="showcase-block">
+          <div class="showcase-subhead reveal">
+            <div>
+              <div class="showcase-eyebrow" data-i18n="work.horizontal.eyebrow">Featured Ventures</div>
+              <h3 class="showcase-title" data-i18n="work.horizontal.title">Horizontal Showcase</h3>
+            </div>
+            <p class="showcase-sub" data-i18n="work.horizontal.sub">Click any card to explore full details, role, and tools used.</p>
+          </div>
+
+          <div class="horizontal-grid">
+            <button type="button" class="project-card horizontal tilt-card reveal" id="dream-five-men" data-project="dreamFiveMen">
+              <div class="project-art">
+                <div class="art-scene scene-magenta">
+                  <img class="project-photo" src="Dream Five Man logo.png" alt="Dream Five Men official logo" />
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">Men's Fashion</span>
+                  <div class="art-center">
+                    <div class="mock-stack">
+                      <div class="mock-card back-l"></div>
+                      <div class="mock-card back-r"></div>
+                      <div class="mock-card front">
+                        <div class="d5-mark">DREAM FIVE<br />MEN</div>
+                        <div class="mock-line accent"></div>
+                        <div class="mock-line"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Dream Five Men</h4>
+                  <p>Men's Clothing &amp; Fashion Brand</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card horizontal tilt-card reveal reveal-delay-1" id="dream-five-women" data-project="dreamFiveWomen">
+              <div class="project-art">
+                <div class="art-scene scene-magenta">
+                  <img class="project-photo" src="Dream Five Women logo.jpg" alt="Dream Five Women official logo" />
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">Women's Fashion</span>
+                  <div class="art-center">
+                    <div class="mock-stack">
+                      <div class="mock-card back-l"></div>
+                      <div class="mock-card back-r"></div>
+                      <div class="mock-card front">
+                        <div class="d5-mark">DREAM FIVE<br />WOMEN</div>
+                        <div class="mock-line accent"></div>
+                        <div class="mock-line"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Dream Five Women</h4>
+                  <p>Women's Clothing &amp; Fashion Brand</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card horizontal tilt-card reveal" id="dream-five-academy" data-project="dreamFiveAcademy">
+              <div class="project-art">
+                <div class="art-scene scene-academy">
+                  <img class="project-photo" src="Dream Five Academy Logo.png" alt="Dream Five Academy official logo" />
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill gold">Est. 2019 · Feni</span>
+                  <div class="art-center">
+                    <div class="mock-dashboard">
+                      <div class="dash-head">
+                        <span class="dash-brand">D5 ACADEMY</span>
+                        <span style="font-size:0.72rem;color:#fde68a;">NAVY · GOLD</span>
+                      </div>
+                      <div class="dash-bars">
+                        <span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Dream Five Academy</h4>
+                  <p>Coaching Center &amp; Mentorship</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card horizontal tilt-card reveal reveal-delay-1" id="rafi-ict" data-project="rafisTutorial">
+              <div class="project-art">
+                <div class="art-scene scene-youtube">
+                  <img class="project-photo" src="Rafi Court Tie pic.png" alt="Rofiqul Islam Rafi" />
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">YouTube Channel</span>
+                  <div class="art-center">
+                    <div class="mock-player">
+                      <div class="play-orb">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      </div>
+                      <div class="player-bar"><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Rafi ICT</h4>
+                  <p>ICT Education, Programming &amp; Tech Tips</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card horizontal tilt-card reveal reveal-delay-1" data-project="cstDevLab">
+              <div class="project-art">
+                <div class="art-scene scene-code">
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">3D Web &amp; Code</span>
+                  <div class="art-center">
+                    <div class="mock-code">
+                      <div class="code-dots"><span></span><span></span><span></span></div>
+                      <div><span class="c-k">const</span> <span class="c-f">builder</span> = {</div>
+                      <div>&nbsp;&nbsp;<span class="c-d">name:</span> <span class="c-s">'Rafi'</span>,</div>
+                      <div>&nbsp;&nbsp;<span class="c-d">stack:</span> [<span class="c-s">'JS'</span>, <span class="c-s">'Flutter'</span>, <span class="c-s">'Python'</span>],</div>
+                      <div>&nbsp;&nbsp;<span class="c-d">goal:</span> <span class="c-s">'Build with Impact'</span></div>
+                      <div>};</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Web, App &amp; Code Lab</h4>
+                  <p>C, Python, HTML/CSS/JS, Flutter &amp; Firebase</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- VERTICAL 9:16 HIGHLIGHTS (SIGNATURE VIDFOLIO SECTION) -->
+        <div class="showcase-block">
+          <div class="showcase-subhead reveal">
+            <div>
+              <div class="showcase-eyebrow" data-i18n="work.vertical.eyebrow">Vertical Highlights</div>
+              <h3 class="showcase-title" data-i18n="work.vertical.title">9:16 Showcase</h3>
+            </div>
+            <p class="showcase-sub" data-i18n="work.vertical.sub">Built for mobile-first attention &amp; modern brand presence.</p>
+          </div>
+
+          <div class="vertical-grid">
+            <button type="button" class="project-card vertical tilt-card reveal" data-project="amazonKdp">
+              <div class="project-art">
+                <div class="art-scene scene-kdp">
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill gold">Amazon KDP</span>
+                  <div class="art-center">
+                    <div class="mock-book">
+                      <span>Self-Published</span>
+                      <strong>KDP<br />EDITION</strong>
+                      <span>By Rafi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>KDP Books</h4>
+                  <p>Publishing &amp; Design</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card vertical tilt-card reveal reveal-delay-1" data-project="fbSeoCampaigns">
+              <div class="project-art">
+                <div class="art-scene scene-growth">
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">Marketing</span>
+                  <div class="art-center">
+                    <div class="mock-growth-ring">
+                      <div class="mock-growth-ring-inner">
+                        <strong>SEO</strong>
+                        <small>Growth</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>FB SEO &amp; Ads</h4>
+                  <p>Campaign Strategy</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card vertical tilt-card reveal reveal-delay-2" data-project="flutterUiKit">
+              <div class="project-art">
+                <div class="art-scene scene-flutter">
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">Mobile UI</span>
+                  <div class="art-center">
+                    <div class="mock-phone">
+                      <div class="phone-notch"></div>
+                      <div class="phone-tile hero-tile"></div>
+                      <div class="phone-tile"></div>
+                      <div class="phone-tile"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Flutter Apps</h4>
+                  <p>Dart &amp; Firebase</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="project-card vertical tilt-card reveal reveal-delay-3" data-project="fashionReels">
+              <div class="project-art">
+                <div class="art-scene scene-lookbook">
+                  <img class="project-photo" src="Dream Five Women Banner.jpg" alt="Dream Five Women fashion banner" />
+                  <div class="art-grid-lines"></div>
+                  <span class="art-pill">Creative</span>
+                  <div class="art-center">
+                    <div class="mock-lookbook">
+                      <div class="lookbook-badge">D5</div>
+                      <strong>STYLE<br />DROP</strong>
+                      <span>9:16 Visuals</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-info">
+                <div>
+                  <h4>Brand Visuals</h4>
+                  <p>Lookbook &amp; Canva</p>
+                </div>
+                <span class="project-go" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section compact-section" id="journey">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-tag">My Journey</div>
+          <h2 class="section-title">Built step by step</h2>
+          <p class="section-subtitle">A growing path across education, entrepreneurship, technology, and digital creativity.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><span class="timeline-year">2019</span><div><h3>Dream Five Academy</h3><p>Started teaching and mentoring students in Feni.</p></div></article>
+          <article class="timeline-item reveal reveal-delay-1"><span class="timeline-year">2023–24</span><div><h3>Computer Science &amp; Technology</h3><p>Diploma in Engineering studies began at Feni Government Polytechnic Institute.</p></div></article>
+          <article class="timeline-item reveal reveal-delay-2"><span class="timeline-year">2024–25</span><div><h3>Social Work</h3><p>Bachelor of Social Science (Honours) studies began at Feni Government College under National University.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-year">2025</span><div><h3>Dream Five Men &amp; Dream Five Women</h3><p>Launched separate fashion ventures with separate identities and product collections.</p></div></article>
+          <article class="timeline-item reveal reveal-delay-1"><span class="timeline-year">Now</span><div><h3>Build &amp; Grow</h3><p>Developing software, publishing books, creating tutorials, and growing digital brands.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section class="section compact-section" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Achievements</div>
+          <h2 class="section-title">Impact in practice</h2>
+        </div>
+        <div class="achievement-grid">
+          <article class="achievement-card reveal"><strong>500+</strong><span>Academy students mentored</span></article>
+          <article class="achievement-card reveal reveal-delay-1"><strong>100+</strong><span>Dream Five orders &amp; customers</span></article>
+          <article class="achievement-card reveal reveal-delay-2"><strong>80%</strong><span>Approx. GPA-5 success in teaching batches</span></article>
+          <article class="achievement-card reveal"><strong>100%</strong><span>Student pass achievement</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section compact-section" id="testimonials">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-tag">Testimonials</div>
+          <h2 class="section-title">Voices of trust</h2>
+          <p class="section-subtitle">Representative reviews reflecting the learning, service, and communication experience.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card reveal"><p>“Rafi explains technical topics with impressive clarity and makes difficult lessons easy to understand.”</p><strong>— Academy Student</strong></article>
+          <article class="testimonial-card reveal reveal-delay-1"><p>“The Dream Five experience was simple and trustworthy, from product information to delivery support.”</p><strong>— Verified Customer</strong></article>
+          <article class="testimonial-card reveal reveal-delay-2"><p>“A practical, organized, and positive approach to digital marketing and brand presentation.”</p><strong>— Small Business Client</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-tag" data-i18n="process.tag">Process</div>
+          <h2 class="section-title" data-i18n="process.title">How I craft</h2>
+          <p class="section-subtitle" data-i18n="process.subtitle">
+            A clear, step-by-step workflow focused on simplicity, speed, and measurable outcomes — without unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card tilt-card reveal">
+            <div class="process-num">01</div>
+            <h3 data-i18n="process.p1.title">Understand &amp; Plan</h3>
+            <p data-i18n="process.p1.desc">We define your goal, target audience, visual style, and core features clearly before writing a single line of code or launching a campaign.</p>
+          </article>
+
+          <article class="process-card tilt-card reveal reveal-delay-1">
+            <div class="process-num">02</div>
+            <h3 data-i18n="process.p2.title">Design &amp; Build</h3>
+            <p data-i18n="process.p2.desc">I craft responsive layouts, smooth 3D interactions, clean visuals, or targeted ad funnels — refining every detail with feedback.</p>
+          </article>
+
+          <article class="process-card tilt-card reveal reveal-delay-2">
+            <div class="process-num">03</div>
+            <h3 data-i18n="process.p3.title">Launch &amp; Grow</h3>
+            <p data-i18n="process.p3.desc">Your project goes live quickly on a suitable hosting platform or social platform, optimized for performance, SEO, mobile usability, and long-term growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY ME ================= -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag" data-i18n="why.tag">Why Me</div>
+          <h2 class="section-title" data-i18n="why.title">Why work with me?</h2>
+          <p class="section-subtitle" data-i18n="why.subtitle">
+            Technical curiosity, entrepreneurial experience, and an educator’s clarity come together in every collaboration.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card tilt-card reveal">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <h3 data-i18n="why.w1.title">Tech Meets Business</h3>
+            <p data-i18n="why.w1.desc">As both a CST student and startup founder, I build things that don’t just look modern — they solve real customer and business goals.</p>
+          </article>
+
+          <article class="why-card tilt-card reveal reveal-delay-1">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3 data-i18n="why.w2.title">Educator’s Clarity</h3>
+            <p data-i18n="why.w2.desc">Years of teaching since 2019 trained me to explain complex ideas simply, communicate honestly, and stay organized from start to finish.</p>
+          </article>
+
+          <article class="why-card tilt-card reveal">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <h3 data-i18n="why.w3.title">Growth-Focused Mindset</h3>
+            <p data-i18n="why.w3.desc">From Facebook SEO to Amazon KDP research, I think about reach, clarity, and user conversion right from the first wireframe.</p>
+          </article>
+
+          <article class="why-card tilt-card reveal reveal-delay-1">
+            <div class="why-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 data-i18n="why.w4.title">Modern Smooth Execution</h3>
+            <p data-i18n="why.w4.desc">Dark aesthetics, fast load times, 3D motion, and mobile-first layouts built cleanly so you can maintain and scale effortlessly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="section-tag" data-i18n="faq.tag">FAQ</div>
+          <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
+          <p class="section-subtitle" data-i18n="faq.subtitle">
+            Quick answers about collaborating, learning, or starting a project with me.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open reveal">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">What kind of projects do you work on?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner">
+              <p data-i18n="faq.a1">I build modern personal portfolios, business landing pages, beginner-friendly Flutter/Firebase prototypes, Canva design assets, Amazon KDP books, and Facebook SEO/ad campaign strategies.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">How can I contact Dream Five or Dream Five Academy?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner">
+              <p data-i18n="faq.a2">Use the contact form below or click the Facebook / Email links in the footer. You can easily swap in your exact page URLs and phone number inside js/config.js anytime.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">Are you available for freelance web or marketing work?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner">
+              <p data-i18n="faq.a3">Yes! If you need a clean, animated website, brand graphics, or Facebook ad guidance for your online business, feel free to send a message with your project goals.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">Where can I watch your educational tutorials?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner">
+              <p data-i18n="faq.a4">I share practical programming, tech, and academic learning content on my YouTube channel, Rafi ICT. Hit the YouTube link in the footer to explore.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q5">How do we get started?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a-wrap"><div class="faq-a-inner">
+              <p data-i18n="faq.a5">Just share a short overview of your idea, deadline, and preferred style via the form below or email. I’ll reply with a clear, simple plan and next steps.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT CTA ================= -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-shell reveal">
+          <div>
+            <div class="section-tag" data-i18n="cta.eyebrow">Start a Conversation</div>
+            <h2 class="cta-title">
+              <span style="display:block;" data-i18n="cta.title.line1">Let’s create</span>
+              <span class="accent-text" style="display:block;" data-i18n="cta.title.line2">something great.</span>
+            </h2>
+            <p class="cta-sub" data-i18n="cta.subtitle">
+              Have an idea, website project, clothing brand campaign, or collaboration in mind? Send a message and let’s build it together.
+            </p>
+
+            <div class="cta-actions">
+              <a href="mailto:hello@rafiportfolio.com" class="btn btn-primary magnetic" id="emailCtaBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span data-i18n="cta.btn.email">Email Me</span>
+              </a>
+              <button type="button" class="btn btn-secondary magnetic" id="copyEmailBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="cta.btn.copy">Copy Email</span>
+              </button>
+              <a href="https://wa.me/8801845574821" target="_blank" rel="noopener" class="btn btn-secondary magnetic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12l2 2 4-4m0 8 4-4 2 2M21 12l-2-2-4 4m0-8-4 4-2-2"/></svg>
+                <span data-i18n="cta.btn.whatsapp">WhatsApp Me</span>
+              </a>
+            </div>
+
+            <div class="social-row">
+              <a href="#" target="_blank" rel="noopener" class="social-chip" data-link="facebook">Facebook</a>
+              <a href="#" target="_blank" rel="noopener" class="social-chip" data-link="youtube">Rafi ICT</a>
+              <a href="#" target="_blank" rel="noopener" class="social-chip" data-link="linkedin">LinkedIn</a>
+              <a href="#" target="_blank" rel="noopener" class="social-chip" data-link="github">GitHub</a>
+              <a href="#" target="_blank" rel="noopener" class="social-chip" data-link="instagram">Instagram</a>
+              <a href="https://wa.me/8801845574821?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%20%E0%A6%B0%E0%A6%BE%E0%A6%AB%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%87%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%97%E0%A6%A4%20%E0%A6%B9%E0%A7%9F%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" class="social-chip">Personal WhatsApp</a>
+              <a href="https://wa.me/8801845574821?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dream%20Five%20Men-%E0%A6%8F%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A5%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" class="social-chip">Dream Five Men</a>
+              <a href="https://wa.me/8801845574821?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dream%20Five%20Women-%E0%A6%8F%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A5%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" class="social-chip">Dream Five Women</a>
+              <a href="https://wa.me/8801845574821?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dream%20Five%20Academy-%E0%A6%B0%20%E0%A6%B8%E0%A6%BE%E0%A6%A5%E0%A7%87%20%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A7%8B%E0%A6%97%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" class="social-chip">Dream Five Academy</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="cName" data-i18n="form.name">Your Name</label>
+                <input type="text" id="cName" required data-i18n-placeholder="form.namePh" placeholder="e.g. Tanvir Ahmed" />
+              </div>
+              <div class="field">
+                <label for="cEmail" data-i18n="form.email">Your Email</label>
+                <input type="email" id="cEmail" required data-i18n-placeholder="form.emailPh" placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cSubject" data-i18n="form.subject">Topic</label>
+              <input type="text" id="cSubject" data-i18n-placeholder="form.subjectPh" placeholder="Portfolio / Marketing / Collaboration" />
+            </div>
+            <div class="field">
+              <label for="cMessage" data-i18n="form.message">Message</label>
+              <textarea id="cMessage" required data-i18n-placeholder="form.messagePh" placeholder="Tell me a little about your project or idea..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
+              <span data-i18n="form.submit">Send Message</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="form-note" data-i18n="form.note">Clicking Send opens your email app with everything pre-filled — no server required.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-credit">
+        <span data-i18n="footer.rights.prefix">© 2026 Engineer </span><a href="https://www.facebook.com/Rafi.878612/" target="_blank" rel="noopener noreferrer">Rofiqul Islam Rafi</a><span data-i18n="footer.rights.suffix">. All rights reserved. Engineered with 3D motion &amp; precision code.</span>
+      </p>
+      <p class="footer-note" data-i18n="footer.note">Feni, Bangladesh · 3D Interactive Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-meta">
+        <span class="modal-badge" id="modalCategory">Category</span>
+        <span class="modal-badge neutral" id="modalYear">2026</span>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-role" id="modalRole">Role</p>
+      <p class="modal-summary" id="modalSummary">Summary</p>
+      <ul class="modal-list" id="modalHighlights"></ul>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="modalLink">
+          <span data-i18n="work.openLink">Visit Link</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalCloseBtn" data-i18n="work.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js (CDN for real-time 3D WebGL scene; graceful 2D fallback built in) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

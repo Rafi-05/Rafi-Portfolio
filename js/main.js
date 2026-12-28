@@ -403,22 +403,6 @@
     });
   }
 
-  const form = document.getElementById('contactForm');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('cName').value.trim();
-      const email = document.getElementById('cEmail').value.trim();
-      const topic = document.getElementById('cSubject').value.trim() || 'Portfolio Inquiry';
-      const msg = document.getElementById('cMessage').value.trim();
-      const to = cfg.email || 'hello@rafiportfolio.com';
-
-      const body = `Name: ${name}\nEmail: ${email}\n\n${msg}`;
-      window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`;
-      showToast((dict[currentLang] && dict[currentLang]['form.sentToast']) || 'Opening your email app!');
-    });
-  }
-
   // Scroll-synchronized frame sequence: ZIP video frames are rendered on a canvas
   const heroCanvas = document.getElementById('heroFrameCanvas');
   if (heroCanvas) {

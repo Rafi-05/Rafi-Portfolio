@@ -155,8 +155,7 @@ window.TRANSLATIONS = {
     'form.message': 'Message',
     'form.messagePh': 'Tell me a little about your project or idea...',
     'form.submit': 'Send Message',
-    'form.note': 'Clicking Send opens your email app with everything pre-filled — no server required.',
-    'form.sentToast': 'Opening your email client with your message!',
+    'form.note': 'Messages are sent directly to my email. First-time use requires email confirmation.',
 
     'footer.rights.prefix': '© 2026 Engineer ',
     'footer.rights.suffix': '. All rights reserved. Engineered with 3D motion & precision code.',
@@ -315,8 +314,7 @@ window.TRANSLATIONS = {
     'form.message': 'বার্তা',
     'form.messagePh': 'আপনার প্রজেক্ট বা আইডিয়া সম্পর্কে সংক্ষেপে লিখুন...',
     'form.submit': 'মেসেজ পাঠান',
-    'form.note': 'বাটনে ক্লিক করলে আপনার ইমেইল অ্যাপ সব তথ্যসহ ওপেন হবে — কোনো সার্ভার লাগবে না।',
-    'form.sentToast': 'আপনার ইমেইল অ্যাপ ওপেন করা হচ্ছে!',
+    'form.note': 'বার্তা সরাসরি আমার ইমেইলে জমা হবে। প্রথমবার চালু করতে ইমেইল নিশ্চিত করতে হবে।',
 
     'footer.rights.prefix': '© ২০২৬ ইঞ্জিনিয়ার ',
     'footer.rights.suffix': '. সর্বস্বত্ব সংরক্ষিত। 3D মোশন ও নিখুঁত কোডে তৈরি।',

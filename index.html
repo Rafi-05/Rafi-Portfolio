@@ -931,30 +931,31 @@
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/rofiqulislamrafi05@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New portfolio contact form message" />
             <div class="field-row">
               <div class="field">
                 <label for="cName" data-i18n="form.name">Your Name</label>
-                <input type="text" id="cName" required data-i18n-placeholder="form.namePh" placeholder="e.g. Tanvir Ahmed" />
+                <input type="text" id="cName" name="name" required data-i18n-placeholder="form.namePh" placeholder="e.g. Tanvir Ahmed" />
               </div>
               <div class="field">
                 <label for="cEmail" data-i18n="form.email">Your Email</label>
-                <input type="email" id="cEmail" required data-i18n-placeholder="form.emailPh" placeholder="you@example.com" />
+                <input type="email" id="cEmail" name="email" required data-i18n-placeholder="form.emailPh" placeholder="you@example.com" />
               </div>
             </div>
             <div class="field">
               <label for="cSubject" data-i18n="form.subject">Topic</label>
-              <input type="text" id="cSubject" data-i18n-placeholder="form.subjectPh" placeholder="Portfolio / Marketing / Collaboration" />
+              <input type="text" id="cSubject" name="topic" data-i18n-placeholder="form.subjectPh" placeholder="Portfolio / Marketing / Collaboration" />
             </div>
             <div class="field">
               <label for="cMessage" data-i18n="form.message">Message</label>
-              <textarea id="cMessage" required data-i18n-placeholder="form.messagePh" placeholder="Tell me a little about your project or idea..."></textarea>
+              <textarea id="cMessage" name="message" required data-i18n-placeholder="form.messagePh" placeholder="Tell me a little about your project or idea..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
               <span data-i18n="form.submit">Send Message</span>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
-            <p class="form-note" data-i18n="form.note">Clicking Send opens your email app with everything pre-filled — no server required.</p>
+            <p class="form-note" data-i18n="form.note">Messages are sent directly to my email. First-time use requires email confirmation.</p>
           </form>
         </div>
       </div>
